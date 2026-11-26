@@ -124,3 +124,6 @@ When making modifications to `budget.py`:
    Interactive UI runs inside `with console.screen():` to ensure the alternate screen buffer isolates TUI navigation from the parent shell history. Non-interactive calls (`--print` or piped stdin) print directly to stdout.
 4. **Data Workspace Decoupling**:
    `budget.py` must never hardcode personal account numbers, bank names, or absolute workspace paths. All user-specific settings belong in `config/` inside the user's workspace directory.
+
+# Local context
+If AGENTS.local.md exists, prioritize instructions in there over those in this file.

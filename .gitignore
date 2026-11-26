@@ -15,6 +15,7 @@ ai_report.md
 .env
 .env.*
 !.env.example
+/AGENTS.local.md
 aiScratchpad.md
 projectMeta/
 
