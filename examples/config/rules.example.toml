@@ -1,0 +1,54 @@
+# Transaction Categorization & Transfer Rules (Evaluated top-to-bottom)
+
+# 1. Internal Credit Card Autopay & Transfers (Net-Zero across Checking + CC)
+[[rules]]
+pattern = "(?i)(CREDIT CARD AUTOPAY|CRCARDPMT|MOBILE PYMT)"
+envelope = "Internal_Transfer"
+is_internal_transfer = true
+
+# 2. Unallocated / Brokerage Transfers
+[[rules]]
+pattern = "(?i)(TRANSFER FROM BROKERAGE|TRANSFER TO BROKERAGE)"
+envelope = "Unallocated_Transfer"
+is_unallocated_transfer = true
+
+# 3. Income (Paychecks & Interest)
+[[rules]]
+pattern = "(?i)(ACME CORP PAYROLL|MONTHLY INTEREST)"
+envelope = "Income"
+is_income = true
+
+# 4. Giving / Charity
+[[rules]]
+pattern = "(?i)(COMMUNITY CHARITY|TITHE)"
+envelope = "Giving"
+
+# 5. Gas & Transit (Placed above Groceries so 'SUPERMARKET FUEL' hits Gas & Transit)
+[[rules]]
+pattern = "(?i)(\\bGAS\\b|SHELL|EXXON|SUPERMARKET FUEL)"
+envelope = "Gas & Transit"
+
+# 6. Groceries & Dining
+[[rules]]
+pattern = "(?i)(SUPERMARKET|LOCAL GROCER|COFFEE SHOP)"
+envelope = "Groceries"
+
+# 7. Utilities & Rent
+[[rules]]
+pattern = "(?i)(FIBER INTERNET|CITY ELECTRIC|APARTMENT RENT)"
+envelope = "Utilities & Rent"
+
+# 8. Technology
+[[rules]]
+pattern = "(?i)(\\bAWS\\b|CLOUD HOSTING|VPN SUBSCRIPTION)"
+envelope = "Technology"
+
+# 9. Vehicle
+[[rules]]
+pattern = "(?i)(AUTO INSURANCE|QUICK LUBE|TIRE SERVICE)"
+envelope = "Vehicle"
+
+# 10. Entertainment
+[[rules]]
+pattern = "(?i)(STREAMING MEDIA|BOOKSTORE|CINEMA)"
+envelope = "Entertainment"

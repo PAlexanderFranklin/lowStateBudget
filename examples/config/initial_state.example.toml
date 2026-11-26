@@ -1,0 +1,28 @@
+# Baseline cutoff date (only transactions strictly AFTER this date are ingested)
+cutoff_date = "2026-07-31"
+
+[accounts]
+primary_bank    = 3500.00
+tax_checking    = 1000.00
+brokerage_fund  = 5000.00
+
+# Optional display labels for the dashboard UI
+[account_labels]
+primary_bank = "primary_bank (Checking + Credit Card)"
+
+[envelopes.tax_checking]
+"Taxes" = 0.00
+
+[envelopes.primary_bank]
+"Giving"           = 250.00
+"Groceries"        = 150.00
+"Gas & Transit"    = 80.00
+"Utilities & Rent" = 100.00
+"Entertainment"    = 50.00
+"Technology"       = 75.00
+"Vehicle"          = 120.00
+"Emergency Fund"   = 1200.00
+"Other"            = 100.00
+
+[envelopes.brokerage_fund]
+"House Downpayment" = 4000.00

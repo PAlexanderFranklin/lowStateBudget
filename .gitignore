@@ -1,0 +1,30 @@
+# Live personal configuration & financial data (keep only examples/templates)
+/config/*.toml
+!/config/*.example.toml
+/bank_data/
+*.csv
+!examples/**/*.csv
+
+# Generated AI categorization reports & spreadsheets
+gemini_report.md
+ai_report.md
+*.ods
+*.xlsx
+
+# Local environment & private AI scratchpads
+.env
+.env.*
+!.env.example
+aiScratchpad.md
+projectMeta/
+
+# Python / OS / Editor artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

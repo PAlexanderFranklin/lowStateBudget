@@ -1,0 +1,48 @@
+# Recurring & One-Off Expected Transactions
+# 'every' supports: "N weeks", "N months", or "never" (one-time)
+# Outflows are negative (-), Inflows are positive (+)
+
+[[expected]]
+name          = "Acme Corp Payroll"
+match_pattern = "(?i)ACME CORP PAYROLL"
+amount        = 1250.00
+start_date    = "2026-08-07"
+every         = "2 weeks"
+account       = "primary_bank"
+envelope      = "Income"
+
+[[expected]]
+name          = "Cloud Hosting"
+match_pattern = "(?i)(\\bAWS\\b|CLOUD HOSTING)"
+amount        = -12.50
+start_date    = "2026-08-02"
+every         = "1 months"
+account       = "primary_bank"
+envelope      = "Technology"
+
+[[expected]]
+name          = "Fiber Internet"
+match_pattern = "(?i)FIBER INTERNET"
+amount        = -65.00
+start_date    = "2026-08-25"
+every         = "1 months"
+account       = "primary_bank"
+envelope      = "Utilities & Rent"
+
+[[expected]]
+name          = "Auto Insurance"
+match_pattern = "(?i)AUTO INSURANCE"
+amount        = -85.00
+start_date    = "2026-08-28"
+every         = "1 months"
+account       = "primary_bank"
+envelope      = "Vehicle"
+
+[[expected]]
+name          = "Apartment Rent"
+match_pattern = "(?i)APARTMENT RENT"
+amount        = -735.00
+start_date    = "2026-08-31"
+every         = "1 months"
+account       = "primary_bank"
+envelope      = "Utilities & Rent"

@@ -1,0 +1,31 @@
+# Monthly Envelope Allocations & Dynamic Percentage Rules
+# Supported types:
+#   - "fixed": adds value on top of prior month's rollover
+#   - "target": tops up / resets starting balance to exactly value
+#   - "pct_prev_month_income": percentage of previous month's total income
+#   - "pct_curr_month_income": percentage of current month's cleared paycheck income
+
+[default.tax_checking]
+"Taxes" = { type = "pct_prev_month_income", value = 0.20, account_filter = "tax_checking" }
+
+[default.primary_bank]
+"Giving"           = { type = "pct_curr_month_income", value = 0.10 }
+"Groceries"        = { type = "target", value = 400.00 }
+"Gas & Transit"    = { type = "target", value = 200.00 }
+"Utilities & Rent" = { type = "fixed", value = 800.00 }
+"Entertainment"    = { type = "fixed", value = 75.00 }
+"Technology"       = { type = "fixed", value = 40.00 }
+"Vehicle"          = { type = "fixed", value = 100.00 }
+"Emergency Fund"   = { type = "fixed", value = 300.00 }
+"Other"            = { type = "fixed", value = 200.00 }
+
+[default.brokerage_fund]
+"House Downpayment" = { type = "fixed", value = 0.00 }
+
+# Forward-looking permanent rule changes (applies to YYYY-MM and all subsequent months)
+[effective."2026-09".primary_bank]
+"Emergency Fund" = { type = "fixed", value = 400.00 }
+
+# Single-month allocation overrides (applies only to the specified YYYY-MM)
+[overrides."2026-08".primary_bank]
+"Vehicle" = { type = "fixed", value = 500.00 }
